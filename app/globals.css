@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-serif), serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif), serif;
+}
+
+/* Print styles for report pages */
+@media print {
+  /* Hide navigation, buttons, and non-essential UI */
+  header,
+  footer,
+  button,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Reset page background */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Ensure proper page breaks */
+  .page-break-before {
+    page-break-before: always;
+  }
+
+  .page-break-after {
+    page-break-after: always;
+  }
+
+  .page-break-inside-avoid {
+    page-break-inside: avoid;
+  }
+
+  /* Memo-style formatting */
+  @page {
+    size: letter;
+    margin: 1in;
+  }
+
+  /* Ensure sections don't break awkwardly */
+  section {
+    page-break-inside: avoid;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Keep callouts and quotes together */
+  blockquote,
+  .callout {
+    page-break-inside: avoid;
+  }
+
+  /* Print-friendly colors (convert to grayscale-friendly) */
+  .text-red-600,
+  .text-red-700,
+  .text-red-900 {
+    color: #000 !important;
+  }
+
+  .text-emerald-600,
+  .text-emerald-700 {
+    color: #000 !important;
+  }
+
+  .text-blue-700 {
+    color: #000 !important;
+  }
+
+  /* Ensure borders print */
+  .border,
+  .border-b,
+  .border-t,
+  .border-l {
+    border-color: #000 !important;
+  }
+
+  /* Remove background colors for printing */
+  .bg-zinc-50,
+  .bg-white,
+  .bg-red-50,
+  .bg-emerald-50,
+  .bg-blue-50 {
+    background: white !important;
+  }
+
+  /* Ensure text is readable */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Remove shadows and rounded corners for cleaner print */
+  .rounded-lg,
+  .rounded-2xl {
+    border-radius: 0 !important;
+  }
+
+  .shadow-sm,
+  .shadow {
+    box-shadow: none !important;
+  }
 }
